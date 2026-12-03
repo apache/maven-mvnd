@@ -38,7 +38,7 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
-    target-branch: "mvnd-1.x"
+    target-branch: "mvnd-1.0.x"
     labels:
       - "backport"
       - "dependencies"
@@ -55,13 +55,32 @@ updates:
       # mvnd 1.x uses SLF4J 1.7.x
       - dependency-name: "org.slf4j:*"
         versions: [">= 2.0.0"]
+      # Baseline is Maven 3.9 with Resolver 1.9; Maven 3.10 pulls Resolver 2.x.
+      # Excludes the Maven artifacts this line uses.
+      - dependency-name: "org.apache.maven:apache-maven"
+        versions: [">= 3.10.0"]
+      - dependency-name: "org.apache.maven:maven-artifact"
+        versions: [">= 3.10.0"]
+      - dependency-name: "org.apache.maven:maven-core"
+        versions: [">= 3.10.0"]
+      - dependency-name: "org.apache.maven:maven-embedder"
+        versions: [">= 3.10.0"]
+      - dependency-name: "org.apache.maven:maven-model"
+        versions: [">= 3.10.0"]
+      - dependency-name: "org.apache.maven:maven-plugin-api"
+        versions: [">= 3.10.0"]
+      - dependency-name: "org.apache.maven:maven-slf4j-provider"
+        versions: [">= 3.10.0"]
+      # Resolver 2.x is not part of the Maven 3.9 baseline.
+      - dependency-name: "org.apache.maven.resolver:*"
+        versions: [">= 2.0.0"]
 
   # Same allowlist cooldown as the master github-actions entry above.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "daily"
-    target-branch: "mvnd-1.x"
+    target-branch: "mvnd-1.0.x"
     labels:
       - "backport"
       - "dependencies"
