@@ -83,10 +83,10 @@ public class DaemonConnection implements AutoCloseable {
             return null;
         } catch (IOException e) {
             throw new DaemonException.RecoverableMessageIOException(
-                    String.format("Could not read message from '%s'.", remoteAddress), e);
+                    "Could not read message from '%s'.".formatted(remoteAddress), e);
         } catch (Throwable e) {
             throw new DaemonException.MessageIOException(
-                    String.format("Could not read message from '%s'.", remoteAddress), e);
+                    "Could not read message from '%s'.".formatted(remoteAddress), e);
         }
     }
 
@@ -118,10 +118,10 @@ public class DaemonConnection implements AutoCloseable {
             output.flush();
         } catch (IOException e) {
             throw new DaemonException.RecoverableMessageIOException(
-                    String.format("Could not write message %s to '%s'.", message, remoteAddress), e);
+                    "Could not write message %s to '%s'.".formatted(message, remoteAddress), e);
         } catch (Throwable e) {
             throw new DaemonException.MessageIOException(
-                    String.format("Could not write message %s to '%s'.", message, remoteAddress), e);
+                    "Could not write message %s to '%s'.".formatted(message, remoteAddress), e);
         }
     }
 
@@ -129,7 +129,7 @@ public class DaemonConnection implements AutoCloseable {
         try {
             output.flush();
         } catch (Throwable e) {
-            throw new DaemonException.MessageIOException(String.format("Could not write '%s'.", remoteAddress), e);
+            throw new DaemonException.MessageIOException("Could not write '%s'.".formatted(remoteAddress), e);
         }
     }
 

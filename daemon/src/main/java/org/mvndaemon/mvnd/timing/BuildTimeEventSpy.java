@@ -116,9 +116,9 @@ public class BuildTimeEventSpy extends AbstractEventSpy {
         log.accept(DIVIDER);
         Map<String, Long> mojos = new HashMap<>();
         session.projects().forEach(p -> {
-            log.accept(String.format("%s [%.3fs]", p.name(), p.duration() / 1000d));
+            log.accept("%s [%.3fs]".formatted(p.name(), p.duration() / 1000d));
             p.mojos().forEach(m -> {
-                log.accept(String.format("  %s [%.3fs]", m.name(), m.duration() / 1000d));
+                log.accept("  %s [%.3fs]".formatted(m.name(), m.duration() / 1000d));
                 mojos.merge(m.name(), m.duration(), Long::sum);
             });
         });
@@ -127,7 +127,7 @@ public class BuildTimeEventSpy extends AbstractEventSpy {
                 .sorted(Comparator.<Map.Entry<String, Long>>comparingLong(Entry::getValue)
                         .reversed()
                         .thenComparing(Map.Entry::getKey))
-                .forEach(e -> log.accept(String.format("  %s [%.3fs]", e.getKey(), e.getValue() / 1000d)));
+                .forEach(e -> log.accept("  %s [%.3fs]".formatted(e.getKey(), e.getValue() / 1000d)));
     }
 
     private static class Session {

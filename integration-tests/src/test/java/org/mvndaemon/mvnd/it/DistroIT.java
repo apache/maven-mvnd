@@ -20,7 +20,6 @@ package org.mvndaemon.mvnd.it;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -42,7 +41,7 @@ class DistroIT {
     void noDuplicateJars() {
         String property = System.getProperty("mvnd.home");
         assertNotNull(property, "mvnd.home must be defined");
-        final Path mavenHome = Paths.get(property);
+        final Path mavenHome = Path.of(property);
         List<Avc> avcs = listJars(mavenHome);
         Map<String, List<Avc>> avcsByArtifactId = avcs.stream().collect(Collectors.groupingBy(Avc::getArtifactId));
         List<List<Avc>> duplicateJars = avcsByArtifactId.values().stream()
