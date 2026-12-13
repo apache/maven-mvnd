@@ -18,6 +18,8 @@
  */
 package org.mvndaemon.mvnd.junit;
 
+import javax.inject.Inject;
+
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.lang.reflect.Field;
@@ -104,7 +106,7 @@ public class MvndTestExtension implements BeforeAllCallback, BeforeEachCallback,
         Class<?> c = testInstance.getClass();
         while (c != Object.class) {
             for (Field f : c.getDeclaredFields()) {
-                javax.inject.Inject inject = f.getAnnotation(javax.inject.Inject.class);
+                Inject inject = f.getAnnotation(Inject.class);
                 if (inject != null) {
                     f.setAccessible(true);
                     if (DaemonRegistry.class.isAssignableFrom(f.getType())) {

@@ -18,6 +18,7 @@
  */
 package org.mvndaemon.mvnd.it;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -72,7 +73,7 @@ class DistroIT {
                     .map(Path::toString)
                     .map(Avc::of)
                     .collect(Collectors.toList());
-        } catch (java.io.IOException e) {
+        } catch (IOException e) {
             throw new RuntimeException("Could not list " + mavenHome, e);
         }
     }
