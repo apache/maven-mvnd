@@ -21,6 +21,7 @@ include Makefile.common
 
 linux-armv6-digest:=@sha256:a90a7deda7f561932d9ad658f8d661d17eeb44f4e7f7024ac087db1d0b95c6f5
 windows-static-x64-digest:=@sha256:d385eec5b60e0892b3171c5cba3b892afccb3a45aed1ee9dc41b8a13c50e8aa5
+windows-arm64-digest:=@sha256:0a0dfdb4ce3d1e3a426615282a7dbcf5ec05847d8a04377280bd1ef0bc1432d0
 cross-build-digest:=@sha256:8dbaa86462270db93ae1b1b319bdd88d89272faf3a68632daf4fa36b414a326e
 freebsd-crossbuild-digest:=@sha256:cda62697a15d8bdc0bc26e780b1771ee78f12c55e7d5813e62c478af5a747c43
 mcandre-snek-digest:=@sha256:e5aaf20daece19796dcd0553feb971143b71cc67d13d79d73649cc689fb87287
@@ -80,7 +81,7 @@ NATIVE_DLL:=$(NATIVE_DIR)/$(LIBNAME)
 # For cross-compilation, install docker. See also https://github.com/dockcross/dockcross
 # Disabled linux-armv6 build because of this issue; https://github.com/dockcross/dockcross/issues/190
 native-all: linux-x86_64 linux-armv6 linux-armv7 \
-	linux-arm64 linux-ppc64 win-x86_64 mac-x86_64 mac-arm64 freebsd-x86_64
+	linux-arm64 linux-ppc64 win-x86_64 win-arm64 mac-x86_64 mac-arm64 freebsd-x86_64
 
 native: $(NATIVE_DLL)
 
@@ -117,6 +118,12 @@ target/dockcross/dockcross-windows-static-x64: dockcross
 	chmod +x target/dockcross/dockcross-windows-static-x64
 win-x86_64: download-includes target/dockcross/dockcross-windows-static-x64
 	target/dockcross/dockcross-windows-static-x64 --image dockcross/windows-static-x64$(windows-static-x64-digest) bash -c 'make clean-native native CROSS_PREFIX=x86_64-w64-mingw32.static- OS_NAME=Windows OS_ARCH=x86_64'
+
+target/dockcross/dockcross-windows-arm64: dockcross
+	docker run --rm dockcross/windows-arm64$(windows-arm64-digest) > target/dockcross/dockcross-windows-arm64
+	chmod +x target/dockcross/dockcross-windows-arm64
+win-arm64: download-includes target/dockcross/dockcross-windows-arm64
+	target/dockcross/dockcross-windows-arm64 --image dockcross/windows-arm64$(windows-arm64-digest) bash -c 'make clean-native native CROSS_PREFIX=aarch64-w64-mingw32- OS_NAME=Windows OS_ARCH=arm64'
 
 mac-x86_64: download-includes
 	docker run -it --rm -v $$PWD:/workdir --user $$(id -u):$$(id -g) \
