@@ -86,7 +86,7 @@
     <commons-cli.version>1.11.0</commons-cli.version>
     <commons-compress.version>1.28.0</commons-compress.version>
     <graalvm.version>25.0.5.1</graalvm.version>
-    <graalvm.plugin.version>1.1.20</graalvm.plugin.version>
+    <graalvm.plugin.version>1.1.21</graalvm.plugin.version>
     <groovy.version>6.0.1</groovy.version>
     <jline.version>4.7.1</jline.version>
     <maven.version>4.0.0-rc-7</maven.version>
