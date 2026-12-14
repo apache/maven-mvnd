@@ -61,6 +61,10 @@
     <tag>head</tag>
     <url>${repository.url}</url>
   </scm>
+  <issueManagement>
+    <system>GitHub</system>
+    <url>https://github.com/apache/maven-mvnd/issues</url>
+  </issueManagement>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
