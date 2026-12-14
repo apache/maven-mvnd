@@ -521,12 +521,11 @@ public class DaemonParameters {
                 CoreExtension conflict = selected.putIfAbsent(key, extension);
                 if (conflict != null && !Objects.equals(conflict.getVersion(), extension.getVersion())) {
                     LOG.warn(
-                            "Conflicting extension {}: {} vs {} in {}; using {}",
+                            "Extension {} already defined with version {} in an earlier file; ignoring version {} from {}",
                             key,
-                            extension.getVersion(),
                             conflict.getVersion(),
-                            extensionsFile,
-                            conflict.getId());
+                            extension.getVersion(),
+                            extensionsFile);
                 }
             }
         }

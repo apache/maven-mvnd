@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.ListIterator;
@@ -309,9 +310,12 @@ public class DaemonMavenCli implements DaemonCli {
         // so we rely on the JDK services to eventually look up a custom RootLocator.
         // This is used to compute {@code session.rootDirectory} but all {@code project.rootDirectory}
         // properties will be computed through the RootLocator found in the container.
-        RootLocator rootLocator =
-                ServiceLoader.load(RootLocator.class).iterator().next();
-        cliRequest.request.setRootDirectory(rootLocator.findRoot(topDirectory));
+        Iterator<RootLocator> rootLocators =
+                ServiceLoader.load(RootLocator.class).iterator();
+        if (!rootLocators.hasNext()) {
+            throw new IllegalStateException("No " + RootLocator.class.getName() + " service found");
+        }
+        cliRequest.request.setRootDirectory(rootLocators.next().findRoot(topDirectory));
 
         //
         // Make sure the Maven home directory is an absolute path to save us from confusion with say drive-relative
