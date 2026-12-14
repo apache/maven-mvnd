@@ -55,6 +55,15 @@ updates:
       # mvnd 1.x uses SLF4J 1.7.x
       - dependency-name: "org.slf4j:*"
         versions: [">= 2.0.0"]
+      # JLine 4 requires Java 11; the 1.x line builds for Java 8.
+      - dependency-name: "org.jline:*"
+        versions: [">= 4.0.0"]
+      # Roaster 2.29 requires Java 17.
+      - dependency-name: "org.jboss.forge.roaster:*"
+        versions: [">= 2.29.0"]
+      # jakarta.inject-api 2.x drops the javax.inject package the ITs import.
+      - dependency-name: "jakarta.inject:jakarta.inject-api"
+        versions: [">= 2.0.0"]
       # Baseline is Maven 3.9 with Resolver 1.9; Maven 3.10 pulls Resolver 2.x.
       # Excludes the Maven artifacts this line uses.
       - dependency-name: "org.apache.maven:apache-maven"
