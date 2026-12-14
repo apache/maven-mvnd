@@ -66,6 +66,8 @@
             </goals>
             <phase>package</phase>
             <configuration>
+              <!-- keep it out of the basedir, where RAT would check it -->
+              <dependencyReducedPomLocation>${project.build.directory}/dependency-reduced-pom.xml</dependencyReducedPomLocation>
               <relocations>
                 <relocation>
                   <pattern>javassist</pattern>
