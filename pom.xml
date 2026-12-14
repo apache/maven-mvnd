@@ -94,14 +94,17 @@
     <groovy.version>5.1.3</groovy.version>
     <jakarta.inject.version>1.0.5</jakarta.inject.version>
     <jline.version>3.30.17</jline.version>
-    <maven.version>3.10.2</maven.version>
+    <maven.version>3.10.3</maven.version>
     <!-- Keep in sync with Maven -->
-    <maven.resolver.version>2.0.26</maven.resolver.version>
+    <maven.resolver.version>2.0.27</maven.resolver.version>
     <slf4j.version>2.0.20</slf4j.version>
     <sisu.version>1.1.2</sisu.version>
     <version.sisu-maven-plugin>1.1.2</version.sisu-maven-plugin>
 
     <!-- plugin versions a..z -->
+    <!-- 3.6.x ignores the enforceBytecodeVersion excludes when building with Maven 3.10.3 (apache/maven-enforcer#990),
+         remove with the next maven-parent -->
+    <version.maven-enforcer-plugin>3.7.0</version.maven-enforcer-plugin>
     <buildnumber-maven-plugin.version>3.4.0</buildnumber-maven-plugin.version>
     <groovy-maven-plugin.version>5.1.0</groovy-maven-plugin.version>
     <mrm.version>1.8.0</mrm.version>
