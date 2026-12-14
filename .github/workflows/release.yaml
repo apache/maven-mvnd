@@ -121,7 +121,7 @@ jobs:
           objcopy --redefine-syms=client/src/main/resources/glibc/glibc.redef.aarch64 client/target/graalvm-libs-for-glibc-2.17/Scrt1.o 2>/dev/null
 
       - name: 'Build native distribution'
-        run: ./mvnw verify -Pnative -Dmrm=false -B -ntp -e -DskipTests -s .mvn/release-settings.xml
+        run: ./mvnw verify -Pnative -Dmrm=false -B -ntp -e -DskipTests -DskipITs -s .mvn/release-settings.xml
 
       - name: 'Verify AMD64 native binary for only requiring glibc 2.12'
         if: ${{ env.OS == 'linux' && env.ARCH == 'amd64' }}
