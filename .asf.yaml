@@ -36,6 +36,11 @@ github:
           - "mvnd-0.10.x"
           - "mvnd-1.0.x"
           - "mvnd-1.1.x"
+    - name: "Archive Tags Protection"
+      type: tag
+      branches:
+        includes:
+          - "archive/*"
   pull_requests:
     del_branch_on_merge: true
   enabled_merge_buttons:
