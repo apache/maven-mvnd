@@ -77,15 +77,15 @@
             </goals>
             <configuration>
               <artifactItems>
+                <!-- the slf4j-simple classes exactly as the embedded Maven compiles them, without its Maven* classes -->
                 <artifactItem>
-                  <groupId>org.slf4j</groupId>
-                  <artifactId>slf4j-simple</artifactId>
-                  <version>${slf4j.version}</version>
+                  <groupId>org.apache.maven</groupId>
+                  <artifactId>maven-slf4j-provider</artifactId>
+                  <version>${maven.version}</version>
                   <classifier>sources</classifier>
                 </artifactItem>
               </artifactItems>
-              <includes>org/slf4j/simple/*.java</includes>
-              <excludes>**/SimpleServiceProvider.java</excludes>
+              <includes>org/slf4j/simple/OutputChoice.java,org/slf4j/simple/SimpleLogger.java,org/slf4j/simple/SimpleLoggerConfiguration.java,org/slf4j/simple/SimpleLoggerFactory.java</includes>
               <outputDirectory>${project.build.directory}/generated-sources/unpack</outputDirectory>
             </configuration>
           </execution>
