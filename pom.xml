@@ -274,7 +274,7 @@
       <dependency>
         <groupId>org.eclipse.sisu</groupId>
         <artifactId>org.eclipse.sisu.inject</artifactId>
-        <version>${version.sisu-maven-plugin}</version>
+        <version>${sisu.version}</version>
       </dependency>
 
       <dependency>

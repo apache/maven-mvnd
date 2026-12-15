@@ -214,7 +214,7 @@ public class DaemonMavenCli implements DaemonCli {
         try {
             CliRequest req = new CliRequest(null, null);
             req.args = arguments.toArray(new String[0]);
-            req.workingDirectory = new File(workingDirectory).getCanonicalPath();
+            req.workingDirectory = getCanonicalPath(Paths.get(workingDirectory)).toString();
             req.multiModuleProjectDirectory = new File(projectDirectory);
             return doMain(req, clientEnv);
         } finally {
