@@ -90,8 +90,8 @@
     <apiguardian-api.version>1.0.0</apiguardian-api.version>
     <assertj.version>3.27.7</assertj.version>
     <commons-compress.version>1.28.0</commons-compress.version>
-    <graalvm.plugin.version>1.1.19</graalvm.plugin.version>
-    <groovy.version>5.1.3</groovy.version>
+    <graalvm.plugin.version>1.1.21</graalvm.plugin.version>
+    <groovy.version>5.1.4</groovy.version>
     <jakarta.inject.version>1.0.5</jakarta.inject.version>
     <jline.version>3.30.17</jline.version>
     <maven.version>3.10.3</maven.version>
@@ -105,7 +105,7 @@
     <!-- 3.6.x ignores the enforceBytecodeVersion excludes when building with Maven 3.10.3 (apache/maven-enforcer#990),
          remove with the next maven-parent -->
     <version.maven-enforcer-plugin>3.7.0</version.maven-enforcer-plugin>
-    <buildnumber-maven-plugin.version>3.4.0</buildnumber-maven-plugin.version>
+    <buildnumber-maven-plugin.version>3.4.1</buildnumber-maven-plugin.version>
     <groovy-maven-plugin.version>5.1.0</groovy-maven-plugin.version>
     <mrm.version>1.8.0</mrm.version>
     <junit-platform-launcher.version>1.14.4</junit-platform-launcher.version>
@@ -117,9 +117,12 @@
     <maven.plugin-tools.version>3.16.0</maven.plugin-tools.version>
     <javassist.version>3.33.0-GA</javassist.version>
     <xstream.version>1.4.21</xstream.version>
-    <plexus-interactivity-api.version>1.6.0</plexus-interactivity-api.version>
+    <plexus-interactivity-api.version>1.6.1</plexus-interactivity-api.version>
     <takari-smart-builder.version>1.2.0</takari-smart-builder.version>
     <testcontainers.version>2.0.5</testcontainers.version>
+    <versions.junit5>5.14.5</versions.junit5>
+    <surefire.version>3.7.0</surefire.version>
+    <version.spotless-maven-plugin>3.12.0</version.spotless-maven-plugin>
   </properties>
 
   <dependencyManagement>
@@ -342,6 +345,11 @@
           </exclusion>
         </exclusions>
       </dependency>
+      <dependency>
+        <groupId>org.codehaus.plexus</groupId>
+        <artifactId>plexus-utils</artifactId>
+        <version>3.7.0</version>
+      </dependency>
 
       <dependency>
         <groupId>io.takari.maven</groupId>
@@ -497,12 +505,12 @@
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>build-helper-maven-plugin</artifactId>
-          <version>3.8.0</version>
+          <version>3.9.0</version>
         </plugin>
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>exec-maven-plugin</artifactId>
-          <version>3.7.0</version>
+          <version>3.8.0</version>
         </plugin>
       </plugins>
     </pluginManagement>
