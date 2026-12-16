@@ -17,7 +17,7 @@
 
 include Makefile.common
 
-.PHONY: all package native native-all deploy crossbuild ducible clean-native
+.PHONY: all package native native-all deploy crossbuild ducible clean-native linux-x86 linux-x86-build
 
 linux-armv6-digest:=@sha256:a90a7deda7f561932d9ad658f8d661d17eeb44f4e7f7024ac087db1d0b95c6f5
 linux-x86-digest:=@sha256:fbe45fcb0c2ce82f84a998a1d37d67b3906502723ed89f8191c3243d9d835d17
@@ -93,9 +93,18 @@ $(NATIVE_DLL): $(MVNDNATIVE_OUT)/$(LIBNAME)
 	cp $< $(NATIVE_TARGET_DIR)/$(LIBNAME)
 
 target/dockcross/dockcross-linux-x86: dockcross
-	docker run --rm --platform linux/amd64 dockcross/linux-x86$(linux-x86-digest) > target/dockcross/dockcross-linux-x86
-	chmod +x target/dockcross/dockcross-linux-x86
-linux-x86: download-includes target/dockcross/dockcross-linux-x86
+	docker run --rm --platform linux/amd64 dockcross/linux-x86$(linux-x86-digest) > $@.tmp
+	mv $@.tmp $@
+	chmod +x $@
+# The dockcross/linux-x86 image switches to the 32-bit personality with linux32, which fails
+# when amd64 is emulated (e.g. Docker on arm64 hosts), so skip the build when it is not supported
+linux-x86: download-includes
+	@if docker run --rm --platform linux/amd64 --entrypoint linux32 dockcross/linux-x86$(linux-x86-digest) true; then \
+		$(MAKE) linux-x86-build; \
+	else \
+		echo "WARNING: skipping linux-x86: linux32 is not supported by docker on this host"; \
+	fi
+linux-x86-build: download-includes target/dockcross/dockcross-linux-x86
 	target/dockcross/dockcross-linux-x86 --args "--platform linux/amd64" --image dockcross/linux-x86$(linux-x86-digest) bash -c 'make clean-native native OS_NAME=Linux OS_ARCH=x86'
 
 linux-x86_64: download-includes
