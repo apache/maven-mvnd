@@ -95,3 +95,59 @@ updates:
       - "dependencies"
     cooldown:
       default-days: 10
+
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    target-branch: "mvnd-1.1.x"
+    labels:
+      - "backport"
+      - "dependencies"
+    ignore:
+      # mrm-maven-plugin 2.x requires Java 17; the 1.x line builds for Java 8
+      - dependency-name: "org.codehaus.mojo:mrm-maven-plugin"
+        versions: [">= 2.0.0"]
+      # Groovy 6 requires Java 17; this line still builds on JDK 11
+      - dependency-name: "org.apache.groovy:*"
+        versions: [">= 6.0.0"]
+      # provisio-maven-plugin 2.x is not compatible with the mvnd 1.x line
+      - dependency-name: "ca.vanzyl.provisio.maven.plugins:provisio-maven-plugin"
+        versions: [">= 2.0.0"]
+      # JLine 4 requires Java 11; the 1.x line builds for Java 8.
+      - dependency-name: "org.jline:*"
+        versions: [">= 4.0.0"]
+      # Roaster 2.29 requires Java 17.
+      - dependency-name: "org.jboss.forge.roaster:*"
+        versions: [">= 2.29.0"]
+      # jakarta.inject-api 2.x drops the javax.inject package the ITs import.
+      - dependency-name: "jakarta.inject:jakarta.inject-api"
+        versions: [">= 2.0.0"]
+      # Baseline is Maven 3.10; Maven 4 is the master line.
+      # Excludes the Maven artifacts this line uses.
+      - dependency-name: "org.apache.maven:apache-maven"
+        versions: [">= 4.0.0-alpha-1"]
+      - dependency-name: "org.apache.maven:maven-artifact"
+        versions: [">= 4.0.0-alpha-1"]
+      - dependency-name: "org.apache.maven:maven-core"
+        versions: [">= 4.0.0-alpha-1"]
+      - dependency-name: "org.apache.maven:maven-embedder"
+        versions: [">= 4.0.0-alpha-1"]
+      - dependency-name: "org.apache.maven:maven-model"
+        versions: [">= 4.0.0-alpha-1"]
+      - dependency-name: "org.apache.maven:maven-plugin-api"
+        versions: [">= 4.0.0-alpha-1"]
+      - dependency-name: "org.apache.maven:maven-slf4j-provider"
+        versions: [">= 4.0.0-alpha-1"]
+
+  # Same allowlist cooldown as the master github-actions entry above.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    target-branch: "mvnd-1.1.x"
+    labels:
+      - "backport"
+      - "dependencies"
+    cooldown:
+      default-days: 10
