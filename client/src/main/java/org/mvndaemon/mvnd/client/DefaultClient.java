@@ -314,6 +314,15 @@ public class DefaultClient implements Client {
              */
         }
 
+        if (args.contains("-h") || args.contains("--help")) {
+            output.accept(Message.log(String.join("\n",
+                    "Interactive output controls:",
+                    "  + / -  increase or decrease the log lines shown per module in the dynamic view",
+                    "  Ctrl+B  toggle interleaved and per-module output",
+                    "  Ctrl+L  redraw the output",
+                    "  Ctrl+M  (or Enter) toggle full-build and per-module buffering")));
+        }
+
         try (DaemonRegistry registry = new DaemonRegistry(parameters.registry())) {
             if (Environment.STATUS.removeCommandLineOption(args) != null) {
                 final String template = "%8s  %7s  %24s  %7s  %5s  %23s  %s";
