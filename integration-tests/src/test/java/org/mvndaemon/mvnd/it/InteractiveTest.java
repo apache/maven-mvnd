@@ -57,7 +57,7 @@ class InteractiveTest {
                 .filter(s -> s.matches("[\\s\\S]*Apache Maven ([0-9][^ ]*) [\\s\\S]*"))
                 .map(s -> s.replaceAll("[\\s\\S]*Apache Maven ([0-9][^ ]*) [\\s\\S]*", "$1"))
                 .findFirst()
-                .get();
+                .orElseThrow();
 
         final TestClientOutput o = new TestClientOutput() {
             @Override

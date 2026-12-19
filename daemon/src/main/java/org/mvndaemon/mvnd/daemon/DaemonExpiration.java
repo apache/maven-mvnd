@@ -23,7 +23,7 @@ import javax.management.ObjectName;
 
 import java.lang.management.ManagementFactory;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -143,7 +143,7 @@ public class DaemonExpiration {
     static DaemonExpirationStrategy compatible() {
         return daemon -> {
             DaemonCompatibilitySpec constraint = new DaemonCompatibilitySpec(
-                    Paths.get(daemon.getInfo().getJavaHome()), daemon.getInfo().getOptions());
+                    Path.of(daemon.getInfo().getJavaHome()), daemon.getInfo().getOptions());
             long compatible = daemon.getRegistry().getAll().stream()
                     .map(constraint::isSatisfiedBy)
                     .filter(Result::isCompatible)
@@ -307,7 +307,7 @@ public class DaemonExpiration {
             long cached = -1;
             long reclaimable = -1;
             long mapped = -1;
-            for (String line : Files.readAllLines(Paths.get("/proc/meminfo"))) {
+            for (String line : Files.readAllLines(Path.of("/proc/meminfo"))) {
                 if (m.reset(line).matches()) {
                     String key = m.group(1);
                     long val = Long.parseLong(m.group(2)) * 1024;
