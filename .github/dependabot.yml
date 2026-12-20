@@ -105,6 +105,9 @@ updates:
       - "backport"
       - "dependencies"
     ignore:
+      # plexus-utils 4 moves the XML classes the client uses to plexus-xml.
+      - dependency-name: "org.codehaus.plexus:plexus-utils"
+        versions: [">= 4.0.0"]
       # mrm-maven-plugin 2.x requires Java 17; the 1.x line builds for Java 8
       - dependency-name: "org.codehaus.mojo:mrm-maven-plugin"
         versions: [">= 2.0.0"]
