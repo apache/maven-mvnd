@@ -32,7 +32,7 @@
 
   <groupId>org.apache.maven.daemon</groupId>
   <artifactId>mvnd</artifactId>
-  <version>1.0.7-SNAPSHOT</version>
+  <version>1.1.0</version>
 
   <packaging>pom</packaging>
   <name>Maven Daemon - Parent</name>
@@ -83,7 +83,7 @@
     <!-- source/target kept for bytecode checks; compilation is driven via the release flag -->
     <maven.compiler.release>8</maven.compiler.release>
     <maven-dist.required.jdk>8</maven-dist.required.jdk>
-    <project.build.outputTimestamp>2026-05-27T20:12:56Z</project.build.outputTimestamp>
+    <project.build.outputTimestamp>2026-12-21T23:39:36Z</project.build.outputTimestamp>
     <trimStackTrace>false</trimStackTrace>
 
     <!-- dependency versions a..z -->
