@@ -284,6 +284,7 @@
                 <buildArg>-march=compatibility</buildArg>
                 <buildArg>-H:+UnlockExperimentalVMOptions</buildArg>
                 <buildArg>--future-defaults=all</buildArg>
+                <buildArg>--enable-native-access=ALL-UNNAMED</buildArg>
                 <buildArg>-H:IncludeResources=org/mvndaemon/mvnd/.*</buildArg>
                 <buildArg>-H:IncludeResources=mvnd-bash-completion.bash</buildArg>
                 <buildArg>-H:-ParseRuntimeOptions</buildArg>
