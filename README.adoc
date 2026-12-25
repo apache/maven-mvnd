@@ -171,7 +171,7 @@ The last column lists the Java 17 or later builds that vendors published as of O
 |macOS x86_64 |no |yes |Temurin, Liberica, Zulu, Microsoft: 17, 21, 25
 |Windows x86_64 |yes |yes |Temurin, Liberica, Zulu, Microsoft: 17, 21, 25
 |Windows x86 (32-bit) |no |no |Temurin, Zulu: 17
-|Windows aarch64 |no |no |Microsoft, Zulu: 17, 21, 25; Temurin: 21
+|Windows aarch64 |no |yes |Microsoft, Zulu: 17, 21, 25; Temurin: 21
 |FreeBSD x86_64 |no |yes |FreeBSD ports: 17, 21, 25
 |FreeBSD x86 (32-bit) |no |no |FreeBSD ports: 17, 21
 |===
