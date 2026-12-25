@@ -19,7 +19,6 @@
 package org.mvndaemon.mvnd.common;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
@@ -75,7 +74,7 @@ public class DaemonCompatibilitySpec {
     }
 
     private boolean javaHomeMatches(DaemonInfo daemon) {
-        return javaHome.equals(Paths.get(daemon.getJavaHome()));
+        return javaHome.equals(Path.of(daemon.getJavaHome()));
     }
 
     StringBuilder appendFields(StringBuilder sb) {

@@ -19,7 +19,7 @@
 package org.mvndaemon.mvnd.common;
 
 import java.util.Arrays;
-import java.util.Collections;
+import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
@@ -70,7 +70,7 @@ class LogMaskingTest {
         assertFalse(input.contains("hunter2"), input);
 
         String request = new Message.BuildRequest(
-                        Arrays.asList("-Dgpg.passphrase=hunter2", "verify"), "/w", "/w", Collections.emptyMap())
+                        Arrays.asList("-Dgpg.passphrase=hunter2", "verify"), "/w", "/w", Map.of())
                 .toString();
         assertFalse(request.contains("hunter2"), request);
     }

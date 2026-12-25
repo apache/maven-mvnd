@@ -20,7 +20,7 @@ package org.apache.maven.cli;
 
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -79,7 +79,7 @@ public class DaemonMavenCling implements DaemonCli {
         try {
             return invoker.invoke(parser.parseInvocation(
                     ParserRequest.builder("mvnd", "Maven Daemon", args, new DaemonMessageBuilderFactory())
-                            .cwd(Paths.get(workingDir))
+                            .cwd(Path.of(workingDir))
                             .stdIn(in)
                             .stdOut(out)
                             .stdErr(err)

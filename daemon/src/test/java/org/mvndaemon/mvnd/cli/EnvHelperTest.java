@@ -19,9 +19,8 @@
 package org.mvndaemon.mvnd.cli;
 
 import java.io.File;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -45,7 +44,7 @@ public class EnvHelperTest {
         Map<String, String> env = new HashMap<>(System.getenv());
         env.put(id, id);
         EnvHelper.environment(System.getProperty("user.dir"), env, log::add);
-        assertEquals(Collections.emptyList(), log);
+        assertEquals(List.of(), log);
         assertEquals(id, System.getenv(id));
         assertEquals(id, System.getenv().get(id));
         assertEquals(Os.current() == Os.WINDOWS ? id : null, System.getenv(id.toLowerCase(Locale.ROOT)));
@@ -54,7 +53,7 @@ public class EnvHelperTest {
         assertNull(System.getenv().get(id.toUpperCase(Locale.ROOT)));
         env.remove(id);
         EnvHelper.environment(System.getProperty("user.dir"), env, log::add);
-        assertEquals(Collections.emptyList(), log);
+        assertEquals(List.of(), log);
         assertNull(System.getenv(id));
         assertNull(System.getenv().get(id));
     }
@@ -67,7 +66,7 @@ public class EnvHelperTest {
         assertEquals(new File(d, "test").getAbsolutePath(), new File("test").getAbsolutePath());
         assertEquals(
                 d.toPath().resolve("test").toAbsolutePath().toString(),
-                Paths.get("test").toAbsolutePath().toString());
+                Path.of("test").toAbsolutePath().toString());
     }
 
     @Test
