@@ -23,6 +23,7 @@ import javax.inject.Named;
 import javax.inject.Singleton;
 
 import org.apache.maven.model.building.ModelCache;
+import org.apache.maven.model.building.SnapshotModelCache;
 import org.apache.maven.repository.internal.DefaultModelCacheFactory;
 import org.apache.maven.repository.internal.ModelCacheFactory;
 import org.eclipse.aether.DefaultRepositoryCache;
@@ -54,6 +55,6 @@ public class SnapshotModelCacheFactory implements ModelCacheFactory {
                 Boolean.parseBoolean(MVND_NO_MODEL_CACHE.asOptional().orElse(MVND_NO_MODEL_CACHE.getDefault()));
         ModelCache reactorCache = factory.createCache(session);
         ModelCache globalCache = noModelCache ? reactorCache : this.globalCache;
-        return new SnapshotModelCache(globalCache, reactorCache);
+        return new SnapshotModelCache(globalCache, reactorCache, session.getLocalRepository());
     }
 }
