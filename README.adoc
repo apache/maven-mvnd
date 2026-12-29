@@ -289,3 +289,5 @@ $ cp -R dist/target/mvnd-[version] [target-dir]
 Then you can simply add `[target-dir]/bin` to your `PATH` and run `mvnd`. 
 
 We're happy to improve `mvnd`, so https://github.com/apache/maven-mvnd/issues[feedback] is most welcome!
+
+See link:AGENTS.md[AGENTS.md] for project-specific regression checks.
