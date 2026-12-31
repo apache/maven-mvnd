@@ -19,7 +19,7 @@
 package org.mvndaemon.mvnd.common;
 
 import java.nio.file.Path;
-import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 import java.util.UUID;
@@ -42,7 +42,7 @@ public class RegistryMutator {
                         "inet:/127.0.0.1:7502",
                         token,
                         Locale.getDefault().toLanguageTag(),
-                        Collections.singletonList("-Xmx"),
+                        List.of("-Xmx"),
                         DaemonState.Idle,
                         System.currentTimeMillis(),
                         System.currentTimeMillis()));

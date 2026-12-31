@@ -99,7 +99,7 @@ public class CacheFactoryTest {
         Assertions.assertTrue(record2.invalidated);
     }
 
-    static class SimpleCacheRecord implements org.mvndaemon.mvnd.cache.CacheRecord {
+    static class SimpleCacheRecord implements CacheRecord {
 
         private final List<Path> paths;
         private boolean invalidated = false;

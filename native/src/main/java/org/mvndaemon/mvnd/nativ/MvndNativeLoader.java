@@ -164,7 +164,7 @@ public class MvndNativeLoader {
         // Include architecture name in temporary filename in order to avoid conflicts
         // when multiple JVMs with different architectures running at the same time
         String uuid = randomUUID();
-        String extractedLibFileName = String.format("mvndnative-%s-%s-%s", getVersion(), uuid, libraryFileName);
+        String extractedLibFileName = "mvndnative-%s-%s-%s".formatted(getVersion(), uuid, libraryFileName);
         String extractedLckFileName = extractedLibFileName + ".lck";
 
         File extractedLibFile = new File(targetFolder, extractedLibFileName);
@@ -195,8 +195,8 @@ public class MvndNativeLoader {
                 try (InputStream extractedLibIn = new FileInputStream(extractedLibFile)) {
                     String eq = contentsEquals(nativeIn, extractedLibIn);
                     if (eq != null) {
-                        throw new RuntimeException(String.format(
-                                "Failed to write a native library file at %s because %s", extractedLibFile, eq));
+                        throw new RuntimeException("Failed to write a native library file at %s because %s"
+                                .formatted(extractedLibFile, eq));
                     }
                 }
             }
@@ -294,7 +294,7 @@ public class MvndNativeLoader {
 
         // Load the os-dependent library from the jar file
         String packagePath = MvndNativeLoader.class.getPackage().getName().replace('.', '/');
-        mvndnativeNativeLibraryPath = String.format("/%s/%s", packagePath, OSInfo.getNativeLibFolderPathForCurrentOS());
+        mvndnativeNativeLibraryPath = "/%s/%s".formatted(packagePath, OSInfo.getNativeLibFolderPathForCurrentOS());
         boolean hasNativeLib = hasResource(mvndnativeNativeLibraryPath + "/" + mvndnativeNativeLibraryName);
 
         if (hasNativeLib) {
@@ -323,9 +323,8 @@ public class MvndNativeLoader {
             }
         }
 
-        throw new Exception(String.format(
-                "No native library found for os.name=%s, os.arch=%s, paths=[%s]",
-                OSInfo.getOSName(), OSInfo.getArchName(), join(triedPaths, File.pathSeparator)));
+        throw new Exception("No native library found for os.name=%s, os.arch=%s, paths=[%s]"
+                .formatted(OSInfo.getOSName(), OSInfo.getArchName(), join(triedPaths, File.pathSeparator)));
     }
 
     private static boolean hasResource(String path) {

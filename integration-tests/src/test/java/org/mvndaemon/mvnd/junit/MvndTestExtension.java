@@ -18,13 +18,14 @@
  */
 package org.mvndaemon.mvnd.junit;
 
+import javax.inject.Inject;
+
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.stream.Stream;
@@ -105,7 +106,7 @@ public class MvndTestExtension implements BeforeAllCallback, BeforeEachCallback,
         Class<?> c = testInstance.getClass();
         while (c != Object.class) {
             for (Field f : c.getDeclaredFields()) {
-                javax.inject.Inject inject = f.getAnnotation(javax.inject.Inject.class);
+                Inject inject = f.getAnnotation(Inject.class);
                 if (inject != null) {
                     f.setAccessible(true);
                     if (DaemonRegistry.class.isAssignableFrom(f.getType())) {
@@ -174,7 +175,7 @@ public class MvndTestExtension implements BeforeAllCallback, BeforeEachCallback,
             if (rawProjectDir == null) {
                 throw new IllegalStateException("rawProjectDir of @MvndTest must be set");
             }
-            final Path testDir = Paths.get("target/mvnd-tests/" + className).toAbsolutePath();
+            final Path testDir = Path.of("target/mvnd-tests/" + className).toAbsolutePath();
             TestRegistry.killLeftovers(testDir.resolve("home"));
             deleteDir(testDir);
             Files.createDirectories(testDir);
@@ -187,7 +188,7 @@ public class MvndTestExtension implements BeforeAllCallback, BeforeEachCallback,
                 }
             } else {
                 final Path mvndTestSrcDir =
-                        Paths.get(rawProjectDir).toAbsolutePath().normalize();
+                        Path.of(rawProjectDir).toAbsolutePath().normalize();
                 if (!Files.exists(mvndTestSrcDir)) {
                     throw new IllegalStateException("@MvndTest(projectDir = \"" + mvndTestSrcDir
                             + "\") points at a path that does not exist: " + mvndTestSrcDir);
@@ -215,9 +216,9 @@ public class MvndTestExtension implements BeforeAllCallback, BeforeEachCallback,
                 }
             }
             final Path multiModuleProjectDirectory =
-                    Paths.get(DaemonParameters.findDefaultMultimoduleProjectDirectory(testExecutionDir));
+                    Path.of(DaemonParameters.findDefaultMultimoduleProjectDirectory(testExecutionDir));
 
-            final Path mvndHome = Paths.get(Objects.requireNonNull(
+            final Path mvndHome = Path.of(Objects.requireNonNull(
                             System.getProperty("mvnd.home"), "System property mvnd.home must be set"))
                     .normalize()
                     .toAbsolutePath();
@@ -237,7 +238,7 @@ public class MvndTestExtension implements BeforeAllCallback, BeforeEachCallback,
                     home,
                     testExecutionDir,
                     multiModuleProjectDirectory,
-                    Paths.get(System.getProperty("java.home")).toAbsolutePath().normalize(),
+                    Path.of(System.getProperty("java.home")).toAbsolutePath().normalize(),
                     localMavenRepository,
                     createIsolatedSettings(testDir.resolve("settings.xml")),
                     TEST_IDLE_TIMEOUT,
@@ -277,7 +278,7 @@ public class MvndTestExtension implements BeforeAllCallback, BeforeEachCallback,
             /* Workaround for https://github.com/apache/maven-mvnd/issues/281 */
             final String preinstallArtifacts =
                     System.getProperty("preinstall.artifacts").trim();
-            final Path hostLocalMavenRepo = Paths.get(System.getProperty("mvnd.test.hostLocalMavenRepo"));
+            final Path hostLocalMavenRepo = Path.of(System.getProperty("mvnd.test.hostLocalMavenRepo"));
 
             Stream.of(preinstallArtifacts.split("[\\s,]+")).forEach(relPath -> {
                 final Path src = hostLocalMavenRepo.resolve(relPath);

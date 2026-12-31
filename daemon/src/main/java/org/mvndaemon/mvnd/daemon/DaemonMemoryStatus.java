@@ -228,6 +228,6 @@ public class DaemonMemoryStatus {
     }
 
     private double averageUsage(Collection<GcEvent> events) {
-        return events.stream().mapToLong(e -> e.usage.getUsed()).average().getAsDouble();
+        return events.stream().mapToLong(e -> e.usage.getUsed()).average().orElseThrow();
     }
 }

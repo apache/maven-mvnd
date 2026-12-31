@@ -24,7 +24,6 @@ import java.lang.reflect.Modifier;
 import java.nio.charset.Charset;
 import java.nio.file.FileSystems;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -67,8 +66,7 @@ public class EnvHelper {
                 String vr = requested.get(key);
                 int rc = CLibrary.setenv(key, vr);
                 if (Os.current() == Os.WINDOWS ^ rc != 0) {
-                    log.accept(
-                            String.format("Error setting environment value %s = %s", key, LogMasking.value(key, vr)));
+                    log.accept("Error setting environment value %s = %s".formatted(key, LogMasking.value(key, vr)));
                 }
             }
             setEnv(requested);
@@ -88,9 +86,9 @@ public class EnvHelper {
             diffs.forEach(key -> {
                 String vr = LogMasking.value(key, requested.get(key));
                 String va = LogMasking.value(key, nactual.get(key));
-                log.accept(String.format(
-                        "   %s -> %s instead of %s",
-                        key, va != null ? "'" + va + "'" : "<null>", vr != null ? "'" + vr + "'" : "<null>"));
+                log.accept("   %s -> %s instead of %s"
+                        .formatted(
+                                key, va != null ? "'" + va + "'" : "<null>", vr != null ? "'" + vr + "'" : "<null>"));
             });
             log.accept("If the difference matters to you, stop the running daemons using mvnd --stop and");
             log.accept("start a new daemon from the current environment by issuing any mvnd build command.");
@@ -143,7 +141,7 @@ public class EnvHelper {
                 Field defaultRootField = fsClass.getDeclaredField("defaultRoot");
                 defaultDirectoryField.setAccessible(true);
                 defaultRootField.setAccessible(true);
-                Path wdir = Paths.get(workingDir);
+                Path wdir = Path.of(workingDir);
                 Path root = wdir.getRoot();
                 defaultDirectoryField.set(fs, wdir.toString());
                 defaultRootField.set(fs, root.toString());

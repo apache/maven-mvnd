@@ -18,7 +18,7 @@
  */
 package org.mvndaemon.mvnd.client;
 
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -115,10 +115,10 @@ public class EnvironmentTest {
             final Properties localProps = new Properties();
             localProps.put("mvnd.home", "/maven/home/local");
             assertEquals(
-                    Paths.get("/maven/home/local"),
+                    Path.of("/maven/home/local"),
                     DaemonParameters.environmentVariable(Environment.MVND_HOME)
                             .orSystemProperty()
-                            .orLocalProperty(path -> localProps, Paths.get("/local/properties"))
+                            .orLocalProperty(path -> localProps, Path.of("/local/properties"))
                             .orFail()
                             .asPath());
         }

@@ -19,7 +19,6 @@
 package org.mvndaemon.mvnd.client;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Properties;
 
 import org.junit.jupiter.api.Test;
@@ -41,10 +40,10 @@ public class NoDaemonTest {
 
         try {
             // Create mock daemon parameters
-            Path javaHome = Paths.get(System.getProperty("java.home"));
-            Path mvndHome = Paths.get(System.getProperty("user.dir"));
-            Path userDir = Paths.get(System.getProperty("user.dir"));
-            Path userHome = Paths.get(System.getProperty("user.home"));
+            Path javaHome = Path.of(System.getProperty("java.home"));
+            Path mvndHome = Path.of(System.getProperty("user.dir"));
+            Path userDir = Path.of(System.getProperty("user.dir"));
+            Path userHome = Path.of(System.getProperty("user.home"));
             Path daemonStorage = userHome.resolve(".m2/mvnd");
             Path registry = daemonStorage.resolve("registry.bin");
 

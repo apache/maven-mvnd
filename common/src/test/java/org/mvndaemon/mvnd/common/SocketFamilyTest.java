@@ -22,7 +22,7 @@ import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
 import java.net.UnknownHostException;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledForJreRange;
@@ -114,7 +114,7 @@ public class SocketFamilyTest {
     @EnabledForJreRange(min = JRE.JAVA_16)
     void testUnixFromTo() {
         // the address keeps its path as a platform Path, so Windows prints it with backslashes
-        String unix = "unix:" + Paths.get("/tmp/foo-0123456.socket");
+        String unix = "unix:" + Path.of("/tmp/foo-0123456.socket");
         SocketAddress address = SocketFamily.fromString(unix);
         assertEquals(SocketFamily.unix, SocketFamily.familyOf(address));
         assertEquals(unix, SocketFamily.toString(address));
