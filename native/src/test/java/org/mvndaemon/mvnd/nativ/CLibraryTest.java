@@ -18,7 +18,9 @@
  */
 package org.mvndaemon.mvnd.nativ;
 
-import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledOnOs;
@@ -30,10 +32,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class CLibraryTest {
 
     @Test
-    void testChdir() {
-        File d = new File("target/tstDir");
-        d.mkdirs();
-        CLibrary.chdir(d.getAbsolutePath());
+    void testChdir() throws IOException {
+        Path d = Path.of("target/tstDir");
+        Files.createDirectories(d);
+        CLibrary.chdir(d.toAbsolutePath().toString());
     }
 
     @Test
