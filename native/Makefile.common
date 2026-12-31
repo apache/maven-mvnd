@@ -17,7 +17,7 @@
 
 # os=Default is meant to be generic unix/linux
 
-known_targets := Linux-x86_64 Linux-armv6 Linux-armv7 Linux-android-arm Linux-ppc64 Mac-x86_64 Mac-arm64 DragonFly-x86_64 FreeBSD-x86_64 OpenBSD-x86_64 Windows-x86_64 SunOS-sparcv9 HPUX-ia64_32
+known_targets := Linux-x86_64 Linux-armv6 Linux-armv7 Linux-android-arm Linux-ppc64 Mac-x86_64 Mac-arm64 DragonFly-x86_64 FreeBSD-x86_64 OpenBSD-x86_64 Windows-x86_64 Windows-arm64 SunOS-sparcv9 HPUX-ia64_32
 target := $(OS_NAME)-$(OS_ARCH)
 
 ifeq (,$(findstring $(strip $(target)),$(known_targets)))
@@ -129,6 +129,13 @@ Windows-x86_64_CCFLAGS      := -D_JNI_IMPLEMENTATION_ -Itarget/inc -Itarget/inc/
 Windows-x86_64_LINKFLAGS    := -Wl,--kill-at -shared -static-libgcc
 Windows-x86_64_LIBNAME      := mvndnative.dll
 Windows-x86_64_JANSI_FLAGS := 
+
+Windows-arm64_CC           := $(CROSS_PREFIX)gcc
+Windows-arm64_STRIP        := $(CROSS_PREFIX)strip
+Windows-arm64_CCFLAGS      := -D_JNI_IMPLEMENTATION_ -Itarget/inc -Itarget/inc/windows -Os
+Windows-arm64_LINKFLAGS    := -shared
+Windows-arm64_LIBNAME      := mvndnative.dll
+Windows-arm64_JANSI_FLAGS  :=
 
 
 CC        := $($(target)_CC)
