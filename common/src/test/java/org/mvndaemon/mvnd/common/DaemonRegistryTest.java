@@ -370,7 +370,21 @@ public class DaemonRegistryTest {
         Path dir = Files.createTempDirectory("reg");
         Path file = dir.resolve("registry.bin");
 
-        // the format written before the header was added: the daemon count comes first
+        // the format written before the header was added: the daemon count comes first.
+        // A registry with zero daemons is exactly 4 bytes (nb=0 as a single int).
+        // Reading it must NOT throw EOFException when attempting to read the version int.
+        ByteArrayOutputStream old4 = new ByteArrayOutputStream();
+        try (DataOutputStream os = new DataOutputStream(old4)) {
+            os.writeInt(0); // old-format nb_daemons = 0, 4 bytes total
+        }
+        Files.write(file, old4.toByteArray());
+        try (DaemonRegistry reg = new DaemonRegistry(file)) {
+            assertEquals(0, reg.getAll().size());
+            assertArrayEquals(old4.toByteArray(), Files.readAllBytes(dir.resolve("registry.bin.corrupt")));
+            assertEquals(0, Files.size(file));
+        }
+
+        // an old-format registry with more bytes (nb=0 followed by stop-event count=0)
         ByteArrayOutputStream old = new ByteArrayOutputStream();
         try (DataOutputStream os = new DataOutputStream(old)) {
             os.writeInt(0);

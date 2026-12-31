@@ -220,10 +220,15 @@ public class DaemonRegistry implements AutoCloseable {
                     if (is.available() > 0) {
                         // a file without the header, as written by an older mvnd, is reset like a corrupt one
                         int magic = is.readInt();
-                        int version = is.readInt();
-                        if (magic != MAGIC || version != FORMAT_VERSION) {
+                        if (magic != MAGIC) {
+                            // Old format (no MAGIC) or truncated file: treat as corrupt.
+                            // Do NOT attempt to read the version — the stream may already be exhausted.
                             throw new IOException(
-                                    String.format("Unsupported registry header 0x%08X, version %d", magic, version));
+                                    String.format("Unsupported registry header 0x%08X (old format or corrupt)", magic));
+                        }
+                        int version = is.readInt();
+                        if (version != FORMAT_VERSION) {
+                            throw new IOException(String.format("Unsupported registry version %d", version));
                         }
                         nb = is.readInt();
                     }
